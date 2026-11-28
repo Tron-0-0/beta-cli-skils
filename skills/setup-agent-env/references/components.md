@@ -58,6 +58,19 @@
   Настоящие ошибки приходят как `Invalid statement: syntax error ...`. Хук подсказывает
   агенту это различие. Проверить, исправлено ли в новой версии: `brew upgrade
   postgres-language-server` и диагностика `CREATE TABLE t (id BIGINT);`.
+- **Плагин `jdtls-lsp` возвращается** после удаления (замечено 2026-11-13, причина не
+  выяснена). Хук `env-check.py` предупреждает при старте сессии; удалять:
+  `claude plugin uninstall jdtls-lsp@claude-plugins-official` (из Bash работает), затем
+  проверить `installed_plugins.json` и `settings.json`.
+- **Ложные ошибки Lombok в jdtls после удаления плагина** (`log cannot be resolved`,
+  `X(String) is undefined`, `blank final field ... may not have been initialized`, 20+ на
+  проект), хотя `./mvnw test-compile` зелёный. Лечится: `./mvnw test-compile`, затем
+  `restart_lsp_server` и `start_lsp` (`root_dir` проекта, `language_id: java`,
+  `ready_timeout_seconds: 120`) — после этого 0 ошибок. Причина, предположительно, в
+  устаревшем состоянии рабочей области jdtls (не проверялась); Lombok-агент у jdtls подключён.
+- **`get_server_capabilities`** относит `get_diagnostics` к неподдерживаемым для Java, но он
+  работает (проверено 2026-11-13, jdtls 1.61.0: на битом коде возвращает ошибку). Пустой ответ
+  можно считать «чисто» только после такой проверки.
 - **docker-langserver** диагностику не публикует; Dockerfile в хуки не включён.
 - **Java вне classpath проекта** (например, в `sandbox/`) jdtls проверяет только на синтаксис.
 - **Первый `get_diagnostics`** для свежеоткрытого файла может ответить «No diagnostics

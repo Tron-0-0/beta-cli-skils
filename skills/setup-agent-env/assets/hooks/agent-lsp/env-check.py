@@ -82,7 +82,12 @@ try:
     plugins = json.load(open(os.path.join(home, ".claude/plugins/installed_plugins.json"))).get("plugins", {})
     for pid in plugins:
         if pid.split("@")[0] == "jdtls-lsp":
-            problems.append(f"установлен плагин {pid}: он перезаписывает target/classes без Lombok — удали его")
+            problems.append(f"установлен плагин {pid}: он перезаписывает target/classes без Lombok — удали его "
+                            f"командой `claude plugin uninstall {pid}` (из Bash работает). Плагин уже возвращался "
+                            f"после удаления, поэтому проверь и installed_plugins.json, и settings.json. "
+                            f"После удаления ложные ошибки Lombok в jdtls (log cannot be resolved, "
+                            f"X(String) is undefined, blank final field) лечатся так: ./mvnw test-compile, "
+                            f"затем restart_lsp_server и start_lsp; править код по ним не нужно")
 except Exception:
     pass
 
