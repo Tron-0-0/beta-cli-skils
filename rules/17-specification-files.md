@@ -62,7 +62,7 @@ tags:
 ## Файлы
 
 - [`intent.md`](intent.md) — намерение: цель, скоуп, критерии готовности (`form-intent`).
-- [`system-intent.md`](system-intent.md) — системный анализ: процесс, поток данных, связь с архитектурой (`form-system-intent`).
+- [`system-intent.md`](system-intent.md) — системный анализ: процесс, поток данных, связь с архитектурой (`form-intent`, системная фаза).
 - [`plan.md`](plan.md) — план реализации на уровне кода (`form-plan`).
 - [`pipeline-state.md`](pipeline-state.md) — состояние пайплайна задачи по шагам.
 ```
